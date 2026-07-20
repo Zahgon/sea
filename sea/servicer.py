@@ -11,7 +11,7 @@ def wrap_handler(handler):
 
     @wraps(handler)
     def wrapped(self, request, context):
-        return h(self, request, context)
+        pass
 
     return wrapped
 

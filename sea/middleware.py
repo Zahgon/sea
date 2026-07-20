@@ -17,10 +17,10 @@ class BaseMiddleware:
         return self.after_handler(servicer, response)
 
     def before_handler(self, servicer, request, context):
-        return request, context
+        pass
 
     def after_handler(self, servicer, response):
-        return response
+        pass
 
 
 class GuardMiddleware(BaseMiddleware):

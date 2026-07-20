@@ -2,11 +2,6 @@ import copy
 
 
 def _default_cls_attr(name, type_, cls_value):
-    # Proxy uses properties to forward the standard
-    # class attributes __module__, __name__ and __doc__ to the real
-    # object, but these needs to be a string when accessed from
-    # the Proxy class directly.  This is a hack to make that work.
-    # -- See Issue #1087.
 
     def __new__(cls, getter):
         instance = type_.__new__(cls, cls_value)
@@ -22,9 +17,7 @@ def _default_cls_attr(name, type_, cls_value):
 
 
 class Proxy(object):
-    """Proxy to another object."""
 
-    # Code stolen from werkzeug.local.Proxy.
     __slots__ = ('__local', '__args', '__kwargs', '__dict__')
 
     def __init__(self, local, args=None, kwargs=None):
@@ -49,26 +42,14 @@ class Proxy(object):
         return self._get_current_object().__doc__
 
     def _get_class(self):
-        return self._get_current_object().__class__
+        pass
 
     @property
     def __class__(self):
         return self._get_class()
 
     def _get_current_object(self):
-        """Get current object.
-        This is useful if you want the real
-        object behind the proxy at a time for performance reasons or because
-        you want to pass the object into a different context.
-        """
-        loc = object.__getattribute__(self, '_Proxy__local')
-        if not hasattr(loc, '__release_local__'):
-            return loc(*self.__args, **self.__kwargs)
-        try:  # pragma: no cover
-            # not sure what this is about
-            return getattr(loc, self.__name__)
-        except AttributeError:  # pragma: no cover
-            raise RuntimeError('no object bound to {0.__name__}'.format(self))
+        pass
 
     @property
     def __dict__(self):

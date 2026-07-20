@@ -9,7 +9,6 @@ log = logging.getLogger("sea.config")
 
 
 class ConfigAttribute:
-    """Makes an attribute forward to the config"""
 
     def __init__(self, name, get_converter=None):
         self.__name__ = name
@@ -53,28 +52,7 @@ class Config(dict):
         return ConstantsObject(rv)
 
     def load_config_from_env(self):
-        """
-        read environment variables and overwrite same name key's values.
-        only bool/str/numbers.Number could be overwritten
-        `True` will be converted to python's bool `True`.
-        `1` will be converted to python's int `1`.
-        """
-        keys = self.keys()
-
-        for k in keys:
-            env_value = os.getenv(k)
-            if not env_value:
-                continue
-            log.info("config item {} overwriting by env {}={}",
-                     k.upper(), k.upper(), env_value)
-            value_type = type(self[k])
-            if value_type is bool:
-                self[k] = strtobool(env_value)
-            elif isinstance(env_value, (str, numbers.Number)):
-                self[k] = value_type(env_value)
-            else:
-                log.debug("{} type config item {} can't cast from env",
-                          value_type, k.upper())
+        pass
 
     def __repr__(self):
         return '<%s %s>' % (self.__class__.__name__, dict.__repr__(self))

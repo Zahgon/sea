@@ -15,11 +15,6 @@ else:
 
 
 class BaseApp:
-    """The BaseApp object implements grpc application
-
-    :param root_path: the root path
-    :param env: the env
-    """
 
     config_class = Config
     testing = ConfigAttribute("TESTING")
@@ -59,44 +54,23 @@ class BaseApp:
         self._middlewares = []
 
     def _setup_root_logger(self):
-        fmt = self.config["GRPC_LOG_FORMAT"]
-        lvl = self.config["GRPC_LOG_LEVEL"]
-        h = self.config["GRPC_LOG_HANDLER"]
-        h.setFormatter(logging.Formatter(fmt))
-        root = logging.getLogger()
-        root.setLevel(lvl)
-        root.addHandler(h)
+        pass
 
     @cached_property
     def logger(self):
-        self._setup_root_logger()
-
-        logger = logging.getLogger("sea.app")
-        if self.debug and logger.level == logging.NOTSET:
-            logger.setLevel(logging.DEBUG)
-        if not utils.logger_has_level_handler(logger):
-            h = logging.StreamHandler()
-            h.setFormatter(logging.Formatter("%(message)s"))
-            logger.addHandler(h)
-        return logger
+        pass
 
     @cached_property
     def servicers(self):
-        rv = ConstantsObject(self._servicers)
-        del self._servicers
-        return rv
+        pass
 
     @cached_property
     def extensions(self):
-        rv = ConstantsObject(self._extensions)
-        del self._extensions
-        return rv
+        pass
 
     @cached_property
     def middlewares(self):
-        rv = tuple(self._middlewares)
-        del self._middlewares
-        return rv
+        pass
 
     def _register_servicer(self, servicer):
         """register serviser
@@ -138,17 +112,10 @@ class BaseApp:
 
     def load_extensions_in_module(self, module):
         def is_ext(ins):
-            return not inspect.isclass(ins) and hasattr(ins, "init_app")
+            pass
 
-        # guarantee the order of extension initialization by load_order attribute
         def sort_ext(member):
-            _, ext = member
-            ORDER_ATTR = "load_order"
-            DEFAULT_LOWER_ORDER = 10
-
-            if ORDER_ATTR in ext.__dict__:
-                return getattr(ext, ORDER_ATTR)
-            return DEFAULT_LOWER_ORDER
+            pass
 
         for n, ext in sorted(
             inspect.getmembers(module, is_ext), key=sort_ext
